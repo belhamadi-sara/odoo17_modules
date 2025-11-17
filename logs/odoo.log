@@ -1,0 +1,1402 @@
+2025-11-16 13:46:08,299 1 INFO ? odoo: Odoo version 17.0-20251106 
+2025-11-16 13:46:08,300 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2025-11-16 13:46:08,300 1 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/.local/share/Odoo/addons/17.0', '/mnt/extra-addons'] 
+2025-11-16 13:46:08,300 1 INFO ? odoo: database: odoo@db:5432 
+2025-11-16 13:46:08,396 1 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/local/bin/wkhtmltopdf 
+2025-11-16 13:46:08,569 1 INFO ? odoo.service.server: HTTP service (werkzeug) running on af5322706a97:8069 
+2025-11-16 13:51:58,527 1 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-11-16 13:51:58,535 1 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-11-16 13:51:58,540 1 INFO ? odoo.modules.loading: loading 39 modules... 
+2025-11-16 13:51:58,835 1 INFO ? odoo.modules.loading: 39 modules loaded in 0.29s, 0 queries (+0 extra) 
+2025-11-16 13:51:58,903 1 INFO ? odoo.modules.loading: Modules loaded. 
+2025-11-16 13:51:58,907 1 INFO ? odoo.modules.registry: Registry loaded in 0.400s 
+2025-11-16 13:51:58,910 1 INFO odoo odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-11-16 13:51:59,095 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:51:59] "POST /web/action/load HTTP/1.1" 200 - 35 0.030 0.776
+2025-11-16 13:51:59,224 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:51:59] "POST /web/dataset/call_kw/calendar.event/get_views HTTP/1.1" 200 - 55 0.036 0.069
+2025-11-16 13:51:59,274 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:51:59] "POST /calendar/check_credentials HTTP/1.1" 200 - 1 0.000 0.017
+2025-11-16 13:51:59,277 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:51:59] "POST /web/dataset/call_kw/calendar.event/check_access_rights HTTP/1.1" 200 - 1 0.002 0.017
+2025-11-16 13:51:59,307 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:51:59] "POST /web/dataset/call_kw/calendar.filters/search_read HTTP/1.1" 200 - 7 0.008 0.013
+2025-11-16 13:51:59,442 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:51:59] "POST /web/dataset/call_kw/calendar.event/search_read HTTP/1.1" 200 - 27 0.033 0.087
+2025-11-16 13:51:59,476 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:51:59] "POST /web/dataset/call_kw/res.partner/get_attendee_detail HTTP/1.1" 200 - 8 0.005 0.014
+2025-11-16 13:51:59,578 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:51:59] "POST /onboarding/calendar HTTP/1.1" 200 - 33 0.027 0.064
+2025-11-16 13:51:59,587 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:51:59] "GET /web/static/lib/fullcalendar/interaction/main.js HTTP/1.1" 200 - 0 0.000 0.003
+2025-11-16 13:51:59,600 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:51:59] "GET /web/static/lib/fullcalendar/daygrid/main.js HTTP/1.1" 200 - 0 0.000 0.002
+2025-11-16 13:51:59,882 1 ERROR odoo odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2396, in __call__
+    response = request._serve_db()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1971, in _serve_db
+    return service_model.retrying(self._serve_ir_http, self.env)
+  File "/usr/lib/python3/dist-packages/odoo/service/model.py", line 152, in retrying
+    result = func()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1999, in _serve_ir_http
+    response = self.dispatcher.dispatch(rule.endpoint, args)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2116, in dispatch
+    return self.request.registry['ir.http']._dispatch(endpoint)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_http.py", line 221, in _dispatch
+    result = endpoint(**request.params)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 786, in route_wrapper
+    result = endpoint(self, *args, **params_ok)
+  File "/usr/lib/python3/dist-packages/odoo/addons/web/controllers/binary.py", line 171, in content_image
+    stream = request.env['ir.binary']._get_image_stream_from(
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 202, in _get_image_stream_from
+    stream = self._get_stream_from(
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 126, in _get_stream_from
+    stream = self._record_to_stream(record, field_name)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 85, in _record_to_stream
+    return Stream.from_attachment(field_attachment)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 525, in from_attachment
+    stat = os.stat(self.path)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/51/51d60e7eaec479a4c32c8f39ed323d352e7cd340'
+2025-11-16 13:51:59,913 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/82/823b20bb764aaf8fcb88134b9bb3d82a05dea84a 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/82/823b20bb764aaf8fcb88134b9bb3d82a05dea84a'
+2025-11-16 13:51:59,916 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:51:59] "GET /web/image/onboarding.onboarding.step/1/step_image HTTP/1.1" 500 - 5 0.025 0.081
+2025-11-16 13:51:59,917 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/f6/f6ef5c3e4f6b0bb9264106dfa871c53b8ccbaf73 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/f6/f6ef5c3e4f6b0bb9264106dfa871c53b8ccbaf73'
+2025-11-16 13:51:59,918 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/fe/feec584f963736452b620ab99d007a7472d50e4d 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/fe/feec584f963736452b620ab99d007a7472d50e4d'
+2025-11-16 13:51:59,927 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:51:59] "GET /web/image/res.partner/7/avatar_128 HTTP/1.1" 200 - 13 0.050 0.069
+2025-11-16 13:51:59,928 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:51:59] "GET /web/image/res.partner/3/avatar_128 HTTP/1.1" 200 - 13 0.050 0.066
+2025-11-16 13:51:59,935 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:51:59] "GET /web/image/res.partner/9/avatar_128 HTTP/1.1" 200 - 16 0.064 0.065
+2025-11-16 13:52:01,873 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:52:01] "POST /web/action/load HTTP/1.1" 200 - 9 0.007 0.016
+2025-11-16 13:52:01,973 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:52:01] "POST /web/dataset/call_kw/ir.module.module/get_views HTTP/1.1" 200 - 40 0.024 0.050
+2025-11-16 13:52:01,999 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:52:01] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 1 0.001 0.008
+2025-11-16 13:52:02,051 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:52:02] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 39 0.029 0.030
+2025-11-16 13:52:02,064 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:52:02] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 4 0.009 0.063
+2025-11-16 13:54:45,437 1 INFO ? odoo.service.server: Initiating shutdown 
+2025-11-16 13:54:45,437 1 INFO ? odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2025-11-16 13:54:45,533 1 INFO ? odoo.sql_db: ConnectionPool(used=0/count=0/max=64): Closed 6 connections  
+2025-11-16 13:54:47,039 1 INFO ? odoo: Odoo version 17.0-20251106 
+2025-11-16 13:54:47,039 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2025-11-16 13:54:47,039 1 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/.local/share/Odoo/addons/17.0', '/mnt/extra-addons', '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'] 
+2025-11-16 13:54:47,040 1 INFO ? odoo: database: odoo@db:5432 
+2025-11-16 13:54:47,138 1 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/local/bin/wkhtmltopdf 
+2025-11-16 13:54:47,305 1 INFO ? odoo.service.server: HTTP service (werkzeug) running on af5322706a97:8069 
+2025-11-16 13:55:14,780 1 INFO ? odoo.service.server: Initiating shutdown 
+2025-11-16 13:55:14,780 1 INFO ? odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2025-11-16 13:55:14,837 1 INFO ? odoo.sql_db: ConnectionPool(used=0/count=0/max=64): Closed 2 connections  
+2025-11-16 13:55:16,277 1 INFO ? odoo: Odoo version 17.0-20251106 
+2025-11-16 13:55:16,278 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2025-11-16 13:55:16,278 1 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/.local/share/Odoo/addons/17.0', '/mnt/extra-addons', '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'] 
+2025-11-16 13:55:16,278 1 INFO ? odoo: database: odoo@db:5432 
+2025-11-16 13:55:16,411 1 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/local/bin/wkhtmltopdf 
+2025-11-16 13:55:16,592 1 INFO ? odoo.service.server: HTTP service (werkzeug) running on af5322706a97:8069 
+2025-11-16 13:55:30,950 1 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-11-16 13:55:30,970 1 INFO ? odoo.modules.loading: 1 modules loaded in 0.02s, 0 queries (+0 extra) 
+2025-11-16 13:55:31,011 1 INFO ? odoo.modules.loading: loading 39 modules... 
+2025-11-16 13:55:31,336 1 INFO ? odoo.modules.loading: 39 modules loaded in 0.32s, 0 queries (+0 extra) 
+2025-11-16 13:55:31,403 1 INFO ? odoo.modules.loading: Modules loaded. 
+2025-11-16 13:55:31,406 1 INFO ? odoo.modules.registry: Registry loaded in 0.495s 
+2025-11-16 13:55:31,407 1 INFO odoo odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-11-16 13:55:31,493 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/1e/1edaad14fd7c39fec02631992022a1f404b58e57 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x72f7956db0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/1e/1edaad14fd7c39fec02631992022a1f404b58e57'
+2025-11-16 13:55:31,494 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/f9/f9cf2c8b67d3ebc89ca4d180ef207a248c4e3130 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x72f7956db0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/f9/f9cf2c8b67d3ebc89ca4d180ef207a248c4e3130'
+2025-11-16 13:55:31,495 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/ca/cad9804f210a8c1e26c8ebab07b8056b9d5ec66b 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x72f7956db0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/ca/cad9804f210a8c1e26c8ebab07b8056b9d5ec66b'
+2025-11-16 13:55:31,495 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/74/744fc247b813c44f4cf02357706e88b283cb0f97 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x72f7956db0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/74/744fc247b813c44f4cf02357706e88b283cb0f97'
+2025-11-16 13:55:31,495 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/ac/ac2a935c445b4a44ecb11e8b692d41661f9ecae1 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x72f7956db0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/ac/ac2a935c445b4a44ecb11e8b692d41661f9ecae1'
+2025-11-16 13:55:31,495 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/3d/3d7a7360fe4a73a90dd3b4ba554a9254ed61e864 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x72f7956db0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/3d/3d7a7360fe4a73a90dd3b4ba554a9254ed61e864'
+2025-11-16 13:55:31,495 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/b7/b73a9deb85def8a1a00e4d545c4f79747d78f487 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x72f7956db0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/b7/b73a9deb85def8a1a00e4d545c4f79747d78f487'
+2025-11-16 13:55:32,636 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:55:32] "GET /web?debug=1 HTTP/1.1" 200 - 91 0.055 1.674
+2025-11-16 13:55:33,113 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:55:33] "POST /mail/init_messaging HTTP/1.1" 200 - 57 0.099 0.067
+2025-11-16 13:55:33,127 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/f6/f6ef5c3e4f6b0bb9264106dfa871c53b8ccbaf73 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/f6/f6ef5c3e4f6b0bb9264106dfa871c53b8ccbaf73'
+2025-11-16 13:55:33,133 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:55:33] "GET /web/image?model=res.users&field=avatar_128&id=2 HTTP/1.1" 200 - 16 0.049 0.052
+2025-11-16 13:55:33,140 1 ERROR odoo odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2396, in __call__
+    response = request._serve_db()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1971, in _serve_db
+    return service_model.retrying(self._serve_ir_http, self.env)
+  File "/usr/lib/python3/dist-packages/odoo/service/model.py", line 152, in retrying
+    result = func()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1999, in _serve_ir_http
+    response = self.dispatcher.dispatch(rule.endpoint, args)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2116, in dispatch
+    return self.request.registry['ir.http']._dispatch(endpoint)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_http.py", line 221, in _dispatch
+    result = endpoint(**request.params)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 786, in route_wrapper
+    result = endpoint(self, *args, **params_ok)
+  File "/usr/lib/python3/dist-packages/odoo/addons/bus/controllers/websocket.py", line 64, in get_websocket_worker_bundle
+    stream = request.env['ir.binary']._get_stream_from(bundle.js())
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 126, in _get_stream_from
+    stream = self._record_to_stream(record, field_name)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 73, in _record_to_stream
+    return Stream.from_attachment(record)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 525, in from_attachment
+    stat = os.stat(self.path)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/b3/b34bff8bf5a9c62a66e37eb6bb803ff91a2c20f5'
+2025-11-16 13:55:33,161 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:55:33] "GET /bus/websocket_worker_bundle?v=17.0-3 HTTP/1.1" 500 - 4 0.011 0.067
+2025-11-16 13:55:33,174 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:55:33] "POST /mail/load_message_failures HTTP/1.1" 200 - 11 0.015 0.021
+2025-11-16 13:55:33,214 1 ERROR odoo odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2396, in __call__
+    response = request._serve_db()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1971, in _serve_db
+    return service_model.retrying(self._serve_ir_http, self.env)
+  File "/usr/lib/python3/dist-packages/odoo/service/model.py", line 152, in retrying
+    result = func()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1999, in _serve_ir_http
+    response = self.dispatcher.dispatch(rule.endpoint, args)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2116, in dispatch
+    return self.request.registry['ir.http']._dispatch(endpoint)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_http.py", line 221, in _dispatch
+    result = endpoint(**request.params)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 786, in route_wrapper
+    result = endpoint(self, *args, **params_ok)
+  File "/usr/lib/python3/dist-packages/odoo/addons/bus/controllers/websocket.py", line 64, in get_websocket_worker_bundle
+    stream = request.env['ir.binary']._get_stream_from(bundle.js())
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 126, in _get_stream_from
+    stream = self._record_to_stream(record, field_name)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 73, in _record_to_stream
+    return Stream.from_attachment(record)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 525, in from_attachment
+    stat = os.stat(self.path)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/b3/b34bff8bf5a9c62a66e37eb6bb803ff91a2c20f5'
+2025-11-16 13:55:33,219 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:55:33] "GET /bus/websocket_worker_bundle?v=17.0-3 HTTP/1.1" 500 - 3 0.002 0.013
+2025-11-16 13:55:33,730 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:55:33] "GET /web/service-worker.js HTTP/1.1" 200 - 1 0.001 0.012
+2025-11-16 13:55:33,854 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:55:33,854 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:55:33,854 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:55:33] "POST /web/dataset/call_kw/res.users/systray_get_activities HTTP/1.1" 500 - 0 0.000 0.864
+2025-11-16 13:55:33,854 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:55:33,855 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:55:33] "GET /web/static/img/favicon.ico HTTP/1.1" 500 - 0 0.000 0.950
+2025-11-16 13:55:33,856 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:55:33] "POST /web/action/load HTTP/1.1" 500 - 0 0.000 0.926
+2025-11-16 13:55:33,856 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:55:33,857 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:55:33] "GET /web/static/img/odoo-icon-ios.png HTTP/1.1" 500 - 0 0.000 0.953
+2025-11-16 13:55:35,915 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:55:35,915 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:55:35] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.045
+2025-11-16 13:55:39,318 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:55:39,319 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:55:39] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.042
+2025-11-16 13:55:44,452 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:55:44,452 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:55:44] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.039
+2025-11-16 13:55:52,587 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:55:52,588 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:55:52] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.044
+2025-11-16 13:56:04,979 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:56:04,980 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:56:04] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.045
+2025-11-16 13:56:24,511 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:56:24,512 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:56:24] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.038
+2025-11-16 13:56:52,674 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:56:52,675 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:56:52] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.038
+2025-11-16 13:57:16,169 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:16] "GET /web?debug=1 HTTP/1.1" 200 - 11 0.006 0.018
+2025-11-16 13:57:16,555 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:16] "POST /mail/init_messaging HTTP/1.1" 200 - 34 0.044 0.044
+2025-11-16 13:57:16,600 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/f6/f6ef5c3e4f6b0bb9264106dfa871c53b8ccbaf73 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/f6/f6ef5c3e4f6b0bb9264106dfa871c53b8ccbaf73'
+2025-11-16 13:57:16,609 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:16] "GET /web/image?model=res.users&field=avatar_128&id=2 HTTP/1.1" 304 - 9 0.020 0.030
+2025-11-16 13:57:16,624 1 ERROR odoo odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2396, in __call__
+    response = request._serve_db()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1971, in _serve_db
+    return service_model.retrying(self._serve_ir_http, self.env)
+  File "/usr/lib/python3/dist-packages/odoo/service/model.py", line 152, in retrying
+    result = func()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1999, in _serve_ir_http
+    response = self.dispatcher.dispatch(rule.endpoint, args)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2116, in dispatch
+    return self.request.registry['ir.http']._dispatch(endpoint)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_http.py", line 221, in _dispatch
+    result = endpoint(**request.params)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 786, in route_wrapper
+    result = endpoint(self, *args, **params_ok)
+  File "/usr/lib/python3/dist-packages/odoo/addons/bus/controllers/websocket.py", line 64, in get_websocket_worker_bundle
+    stream = request.env['ir.binary']._get_stream_from(bundle.js())
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 126, in _get_stream_from
+    stream = self._record_to_stream(record, field_name)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 73, in _record_to_stream
+    return Stream.from_attachment(record)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 525, in from_attachment
+    stat = os.stat(self.path)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/b3/b34bff8bf5a9c62a66e37eb6bb803ff91a2c20f5'
+2025-11-16 13:57:16,635 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:16] "GET /bus/websocket_worker_bundle?v=17.0-3 HTTP/1.1" 500 - 3 0.010 0.035
+2025-11-16 13:57:16,645 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:16] "POST /mail/load_message_failures HTTP/1.1" 200 - 9 0.021 0.035
+2025-11-16 13:57:16,672 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:57:16,673 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:16] "POST /web/action/load HTTP/1.1" 500 - 0 0.000 0.208
+2025-11-16 13:57:16,684 1 ERROR odoo odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2396, in __call__
+    response = request._serve_db()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1971, in _serve_db
+    return service_model.retrying(self._serve_ir_http, self.env)
+  File "/usr/lib/python3/dist-packages/odoo/service/model.py", line 152, in retrying
+    result = func()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1999, in _serve_ir_http
+    response = self.dispatcher.dispatch(rule.endpoint, args)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2116, in dispatch
+    return self.request.registry['ir.http']._dispatch(endpoint)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_http.py", line 221, in _dispatch
+    result = endpoint(**request.params)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 786, in route_wrapper
+    result = endpoint(self, *args, **params_ok)
+  File "/usr/lib/python3/dist-packages/odoo/addons/bus/controllers/websocket.py", line 64, in get_websocket_worker_bundle
+    stream = request.env['ir.binary']._get_stream_from(bundle.js())
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 126, in _get_stream_from
+    stream = self._record_to_stream(record, field_name)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 73, in _record_to_stream
+    return Stream.from_attachment(record)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 525, in from_attachment
+    stat = os.stat(self.path)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/b3/b34bff8bf5a9c62a66e37eb6bb803ff91a2c20f5'
+2025-11-16 13:57:16,686 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:16] "GET /bus/websocket_worker_bundle?v=17.0-3 HTTP/1.1" 500 - 3 0.002 0.008
+2025-11-16 13:57:16,697 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:57:16,698 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:16] "POST /web/dataset/call_kw/res.users/systray_get_activities HTTP/1.1" 500 - 0 0.000 0.187
+2025-11-16 13:57:17,186 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:17] "GET /web/service-worker.js HTTP/1.1" 200 - 1 0.001 0.004
+2025-11-16 13:57:18,738 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:57:18,739 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:18] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.055
+2025-11-16 13:57:22,264 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:57:22,265 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:22] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.036
+2025-11-16 13:57:27,720 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:57:27,720 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:27] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.038
+2025-11-16 13:57:36,053 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:57:36,054 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:36] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.042
+2025-11-16 13:57:40,285 1 INFO ? odoo.service.server: Initiating shutdown 
+2025-11-16 13:57:40,285 1 INFO ? odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2025-11-16 13:57:40,521 1 INFO ? odoo.sql_db: ConnectionPool(used=0/count=0/max=64): Closed 5 connections  
+2025-11-16 13:57:41,840 1 INFO ? odoo: Odoo version 17.0-20251106 
+2025-11-16 13:57:41,840 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2025-11-16 13:57:41,840 1 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/.local/share/Odoo/addons/17.0', '/mnt/extra-addons', '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'] 
+2025-11-16 13:57:41,840 1 INFO ? odoo: database: odoo@db:5432 
+2025-11-16 13:57:41,942 1 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/local/bin/wkhtmltopdf 
+2025-11-16 13:57:42,103 1 INFO ? odoo.service.server: HTTP service (werkzeug) running on af5322706a97:8069 
+2025-11-16 13:57:42,791 1 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-11-16 13:57:42,799 1 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-11-16 13:57:42,818 1 INFO ? odoo.modules.loading: loading 39 modules... 
+2025-11-16 13:57:43,105 1 INFO ? odoo.modules.loading: 39 modules loaded in 0.29s, 0 queries (+0 extra) 
+2025-11-16 13:57:43,174 1 INFO ? odoo.modules.loading: Modules loaded. 
+2025-11-16 13:57:43,178 1 INFO ? odoo.modules.registry: Registry loaded in 0.411s 
+2025-11-16 13:57:43,180 1 INFO odoo odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-11-16 13:57:43,280 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/1e/1edaad14fd7c39fec02631992022a1f404b58e57 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x70789670b0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/1e/1edaad14fd7c39fec02631992022a1f404b58e57'
+2025-11-16 13:57:43,281 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/f9/f9cf2c8b67d3ebc89ca4d180ef207a248c4e3130 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x70789670b0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/f9/f9cf2c8b67d3ebc89ca4d180ef207a248c4e3130'
+2025-11-16 13:57:43,281 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/ca/cad9804f210a8c1e26c8ebab07b8056b9d5ec66b 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x70789670b0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/ca/cad9804f210a8c1e26c8ebab07b8056b9d5ec66b'
+2025-11-16 13:57:43,282 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/74/744fc247b813c44f4cf02357706e88b283cb0f97 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x70789670b0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/74/744fc247b813c44f4cf02357706e88b283cb0f97'
+2025-11-16 13:57:43,282 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/ac/ac2a935c445b4a44ecb11e8b692d41661f9ecae1 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x70789670b0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/ac/ac2a935c445b4a44ecb11e8b692d41661f9ecae1'
+2025-11-16 13:57:43,282 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/3d/3d7a7360fe4a73a90dd3b4ba554a9254ed61e864 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x70789670b0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/3d/3d7a7360fe4a73a90dd3b4ba554a9254ed61e864'
+2025-11-16 13:57:43,283 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/b7/b73a9deb85def8a1a00e4d545c4f79747d78f487 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x70789670b0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/b7/b73a9deb85def8a1a00e4d545c4f79747d78f487'
+2025-11-16 13:57:44,431 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:44] "GET /web?debug=1 HTTP/1.1" 200 - 91 0.061 1.604
+2025-11-16 13:57:44,837 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:44] "POST /mail/init_messaging HTTP/1.1" 200 - 57 0.070 0.056
+2025-11-16 13:57:44,859 1 ERROR odoo odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2396, in __call__
+    response = request._serve_db()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1971, in _serve_db
+    return service_model.retrying(self._serve_ir_http, self.env)
+  File "/usr/lib/python3/dist-packages/odoo/service/model.py", line 152, in retrying
+    result = func()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1999, in _serve_ir_http
+    response = self.dispatcher.dispatch(rule.endpoint, args)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2116, in dispatch
+    return self.request.registry['ir.http']._dispatch(endpoint)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_http.py", line 221, in _dispatch
+    result = endpoint(**request.params)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 786, in route_wrapper
+    result = endpoint(self, *args, **params_ok)
+  File "/usr/lib/python3/dist-packages/odoo/addons/bus/controllers/websocket.py", line 64, in get_websocket_worker_bundle
+    stream = request.env['ir.binary']._get_stream_from(bundle.js())
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 126, in _get_stream_from
+    stream = self._record_to_stream(record, field_name)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 73, in _record_to_stream
+    return Stream.from_attachment(record)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 525, in from_attachment
+    stat = os.stat(self.path)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/b3/b34bff8bf5a9c62a66e37eb6bb803ff91a2c20f5'
+2025-11-16 13:57:44,899 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/f6/f6ef5c3e4f6b0bb9264106dfa871c53b8ccbaf73 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/f6/f6ef5c3e4f6b0bb9264106dfa871c53b8ccbaf73'
+2025-11-16 13:57:44,904 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:44] "GET /bus/websocket_worker_bundle?v=17.0-3 HTTP/1.1" 500 - 4 0.012 0.095
+2025-11-16 13:57:44,913 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:44] "GET /web/image?model=res.users&field=avatar_128&id=2 HTTP/1.1" 304 - 16 0.046 0.080
+2025-11-16 13:57:44,919 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:44] "POST /mail/load_message_failures HTTP/1.1" 200 - 11 0.028 0.037
+2025-11-16 13:57:44,962 1 ERROR odoo odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2396, in __call__
+    response = request._serve_db()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1971, in _serve_db
+    return service_model.retrying(self._serve_ir_http, self.env)
+  File "/usr/lib/python3/dist-packages/odoo/service/model.py", line 152, in retrying
+    result = func()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1999, in _serve_ir_http
+    response = self.dispatcher.dispatch(rule.endpoint, args)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2116, in dispatch
+    return self.request.registry['ir.http']._dispatch(endpoint)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_http.py", line 221, in _dispatch
+    result = endpoint(**request.params)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 786, in route_wrapper
+    result = endpoint(self, *args, **params_ok)
+  File "/usr/lib/python3/dist-packages/odoo/addons/bus/controllers/websocket.py", line 64, in get_websocket_worker_bundle
+    stream = request.env['ir.binary']._get_stream_from(bundle.js())
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 126, in _get_stream_from
+    stream = self._record_to_stream(record, field_name)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 73, in _record_to_stream
+    return Stream.from_attachment(record)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 525, in from_attachment
+    stat = os.stat(self.path)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/b3/b34bff8bf5a9c62a66e37eb6bb803ff91a2c20f5'
+2025-11-16 13:57:44,964 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:44] "GET /bus/websocket_worker_bundle?v=17.0-3 HTTP/1.1" 500 - 3 0.004 0.012
+2025-11-16 13:57:45,300 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:57:45,300 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:45] "POST /web/dataset/call_kw/res.users/systray_get_activities HTTP/1.1" 500 - 0 0.000 0.546
+2025-11-16 13:57:45,301 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:57:45,302 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:45] "POST /web/action/load HTTP/1.1" 500 - 0 0.000 0.607
+2025-11-16 13:57:45,460 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:45] "GET /web/service-worker.js HTTP/1.1" 200 - 1 0.001 0.004
+2025-11-16 13:57:47,346 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:57:47,346 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:47] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.036
+2025-11-16 13:57:50,985 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:57:50,986 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:50] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.039
+2025-11-16 13:57:57,089 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:57:57,090 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:57:57] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.041
+2025-11-16 13:58:05,312 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:58:05,312 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:58:05] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.038
+2025-11-16 13:58:18,321 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:58:18,322 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:58:18] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.038
+2025-11-16 13:58:37,438 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:58:37,439 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:58:37] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.043
+2025-11-16 13:59:06,447 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:59:06,448 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:59:06] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.039
+2025-11-16 13:59:50,476 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 13:59:50,477 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 13:59:50] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.040
+2025-11-16 14:00:56,583 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sarabelhamadi/odoo17-clean/addons/web_responsive'
+2025-11-16 14:00:56,583 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 14:00:56] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.039
+2025-11-16 14:01:24,631 1 INFO ? odoo.service.server: Initiating shutdown 
+2025-11-16 14:01:24,631 1 INFO ? odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2025-11-16 14:01:25,087 1 INFO ? odoo.sql_db: ConnectionPool(used=0/count=0/max=64): Closed 5 connections  
+2025-11-16 14:01:26,426 1 INFO ? odoo: Odoo version 17.0-20251106 
+2025-11-16 14:01:26,426 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2025-11-16 14:01:26,427 1 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/.local/share/Odoo/addons/17.0', '/mnt/extra-addon'] 
+2025-11-16 14:01:26,427 1 INFO ? odoo: database: odoo@db:5432 
+2025-11-16 14:01:26,546 1 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/local/bin/wkhtmltopdf 
+2025-11-16 14:01:26,724 1 INFO ? odoo.service.server: HTTP service (werkzeug) running on af5322706a97:8069 
+2025-11-16 14:01:32,308 1 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-11-16 14:01:32,323 1 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-11-16 14:01:32,352 1 INFO ? odoo.modules.loading: loading 39 modules... 
+2025-11-16 14:01:32,654 1 INFO ? odoo.modules.loading: 39 modules loaded in 0.30s, 0 queries (+0 extra) 
+2025-11-16 14:01:32,730 1 INFO ? odoo.modules.loading: Modules loaded. 
+2025-11-16 14:01:32,735 1 INFO ? odoo.modules.registry: Registry loaded in 0.463s 
+2025-11-16 14:01:32,737 1 INFO odoo odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-11-16 14:01:32,843 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/1e/1edaad14fd7c39fec02631992022a1f404b58e57 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x70bd36eeb0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/1e/1edaad14fd7c39fec02631992022a1f404b58e57'
+2025-11-16 14:01:32,844 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/f9/f9cf2c8b67d3ebc89ca4d180ef207a248c4e3130 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x70bd36eeb0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/f9/f9cf2c8b67d3ebc89ca4d180ef207a248c4e3130'
+2025-11-16 14:01:32,844 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/ca/cad9804f210a8c1e26c8ebab07b8056b9d5ec66b 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x70bd36eeb0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/ca/cad9804f210a8c1e26c8ebab07b8056b9d5ec66b'
+2025-11-16 14:01:32,845 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/74/744fc247b813c44f4cf02357706e88b283cb0f97 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x70bd36eeb0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/74/744fc247b813c44f4cf02357706e88b283cb0f97'
+2025-11-16 14:01:32,845 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/ac/ac2a935c445b4a44ecb11e8b692d41661f9ecae1 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x70bd36eeb0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/ac/ac2a935c445b4a44ecb11e8b692d41661f9ecae1'
+2025-11-16 14:01:32,845 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/3d/3d7a7360fe4a73a90dd3b4ba554a9254ed61e864 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x70bd36eeb0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/3d/3d7a7360fe4a73a90dd3b4ba554a9254ed61e864'
+2025-11-16 14:01:32,845 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/b7/b73a9deb85def8a1a00e4d545c4f79747d78f487 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x70bd36eeb0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/b7/b73a9deb85def8a1a00e4d545c4f79747d78f487'
+2025-11-16 14:01:33,973 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:01:33] "GET /web?debug=1 HTTP/1.1" 200 - 91 0.067 1.635
+2025-11-16 14:01:34,394 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:01:34] "POST /mail/init_messaging HTTP/1.1" 200 - 57 0.089 0.058
+2025-11-16 14:01:34,413 1 ERROR odoo odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2396, in __call__
+    response = request._serve_db()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1971, in _serve_db
+    return service_model.retrying(self._serve_ir_http, self.env)
+  File "/usr/lib/python3/dist-packages/odoo/service/model.py", line 152, in retrying
+    result = func()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1999, in _serve_ir_http
+    response = self.dispatcher.dispatch(rule.endpoint, args)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2116, in dispatch
+    return self.request.registry['ir.http']._dispatch(endpoint)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_http.py", line 221, in _dispatch
+    result = endpoint(**request.params)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 786, in route_wrapper
+    result = endpoint(self, *args, **params_ok)
+  File "/usr/lib/python3/dist-packages/odoo/addons/bus/controllers/websocket.py", line 64, in get_websocket_worker_bundle
+    stream = request.env['ir.binary']._get_stream_from(bundle.js())
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 126, in _get_stream_from
+    stream = self._record_to_stream(record, field_name)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 73, in _record_to_stream
+    return Stream.from_attachment(record)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 525, in from_attachment
+    stat = os.stat(self.path)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/b3/b34bff8bf5a9c62a66e37eb6bb803ff91a2c20f5'
+2025-11-16 14:01:34,413 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/f6/f6ef5c3e4f6b0bb9264106dfa871c53b8ccbaf73 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/f6/f6ef5c3e4f6b0bb9264106dfa871c53b8ccbaf73'
+2025-11-16 14:01:34,438 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:01:34] "GET /bus/websocket_worker_bundle?v=17.0-3 HTTP/1.1" 500 - 4 0.011 0.078
+2025-11-16 14:01:34,454 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:01:34] "GET /web/image?model=res.users&field=avatar_128&id=2 HTTP/1.1" 304 - 16 0.053 0.090
+2025-11-16 14:01:34,471 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:01:34] "POST /mail/load_message_failures HTTP/1.1" 200 - 11 0.024 0.029
+2025-11-16 14:01:34,483 1 ERROR odoo odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2396, in __call__
+    response = request._serve_db()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1971, in _serve_db
+    return service_model.retrying(self._serve_ir_http, self.env)
+  File "/usr/lib/python3/dist-packages/odoo/service/model.py", line 152, in retrying
+    result = func()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1999, in _serve_ir_http
+    response = self.dispatcher.dispatch(rule.endpoint, args)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2116, in dispatch
+    return self.request.registry['ir.http']._dispatch(endpoint)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_http.py", line 221, in _dispatch
+    result = endpoint(**request.params)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 786, in route_wrapper
+    result = endpoint(self, *args, **params_ok)
+  File "/usr/lib/python3/dist-packages/odoo/addons/bus/controllers/websocket.py", line 64, in get_websocket_worker_bundle
+    stream = request.env['ir.binary']._get_stream_from(bundle.js())
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 126, in _get_stream_from
+    stream = self._record_to_stream(record, field_name)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 73, in _record_to_stream
+    return Stream.from_attachment(record)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 525, in from_attachment
+    stat = os.stat(self.path)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/b3/b34bff8bf5a9c62a66e37eb6bb803ff91a2c20f5'
+2025-11-16 14:01:34,485 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:01:34] "GET /bus/websocket_worker_bundle?v=17.0-3 HTTP/1.1" 500 - 3 0.003 0.013
+2025-11-16 14:01:34,893 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/extra-addon'
+2025-11-16 14:01:34,893 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/extra-addon'
+2025-11-16 14:01:34,894 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 14:01:34] "POST /web/dataset/call_kw/res.users/systray_get_activities HTTP/1.1" 500 - 0 0.000 0.609
+2025-11-16 14:01:34,896 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 14:01:34] "POST /web/action/load HTTP/1.1" 500 - 0 0.000 0.663
+2025-11-16 14:01:35,009 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:01:35] "GET /web/service-worker.js HTTP/1.1" 200 - 1 0.001 0.005
+2025-11-16 14:01:36,652 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/extra-addon'
+2025-11-16 14:01:36,653 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 14:01:36] "POST /web/action/load HTTP/1.1" 500 - 0 0.000 0.049
+2025-11-16 14:01:36,951 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/extra-addon'
+2025-11-16 14:01:36,951 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 14:01:36] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.042
+2025-11-16 14:01:40,241 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/extra-addon'
+2025-11-16 14:01:40,241 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 14:01:40] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.040
+2025-11-16 14:01:45,583 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/extra-addon'
+2025-11-16 14:01:45,584 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 14:01:45] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.050
+2025-11-16 14:01:53,921 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/extra-addon'
+2025-11-16 14:01:53,922 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 14:01:53] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.046
+2025-11-16 14:02:06,751 1 ERROR ? odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2392, in __call__
+    if self.get_static_file(httprequest.path):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2292, in get_static_file
+    if (module not in self.statics or static != 'static' or not resource):
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 28, in __get__
+    value = self.fget(obj)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2261, in statics
+    for module in os.listdir(addons_path):
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/extra-addon'
+2025-11-16 14:02:06,751 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:06] "POST /web/webclient/version_info HTTP/1.1" 500 - 0 0.000 0.041
+2025-11-16 14:02:09,253 1 INFO ? odoo.service.server: Initiating shutdown 
+2025-11-16 14:02:09,253 1 INFO ? odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2025-11-16 14:02:09,714 1 INFO ? odoo.sql_db: ConnectionPool(used=0/count=0/max=64): Closed 5 connections  
+2025-11-16 14:02:11,070 1 INFO ? odoo: Odoo version 17.0-20251106 
+2025-11-16 14:02:11,070 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2025-11-16 14:02:11,070 1 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/.local/share/Odoo/addons/17.0', '/mnt/extra-addons'] 
+2025-11-16 14:02:11,070 1 INFO ? odoo: database: odoo@db:5432 
+2025-11-16 14:02:11,173 1 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/local/bin/wkhtmltopdf 
+2025-11-16 14:02:11,335 1 INFO ? odoo.service.server: HTTP service (werkzeug) running on af5322706a97:8069 
+2025-11-16 14:02:12,961 1 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-11-16 14:02:12,969 1 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-11-16 14:02:12,990 1 INFO ? odoo.modules.loading: loading 39 modules... 
+2025-11-16 14:02:13,280 1 INFO ? odoo.modules.loading: 39 modules loaded in 0.29s, 0 queries (+0 extra) 
+2025-11-16 14:02:13,349 1 INFO ? odoo.modules.loading: Modules loaded. 
+2025-11-16 14:02:13,352 1 INFO ? odoo.modules.registry: Registry loaded in 0.414s 
+2025-11-16 14:02:13,353 1 INFO odoo odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-11-16 14:02:13,457 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/1e/1edaad14fd7c39fec02631992022a1f404b58e57 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x7d971522f0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/1e/1edaad14fd7c39fec02631992022a1f404b58e57'
+2025-11-16 14:02:13,458 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/f9/f9cf2c8b67d3ebc89ca4d180ef207a248c4e3130 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x7d971522f0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/f9/f9cf2c8b67d3ebc89ca4d180ef207a248c4e3130'
+2025-11-16 14:02:13,458 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/ca/cad9804f210a8c1e26c8ebab07b8056b9d5ec66b 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x7d971522f0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/ca/cad9804f210a8c1e26c8ebab07b8056b9d5ec66b'
+2025-11-16 14:02:13,459 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/74/744fc247b813c44f4cf02357706e88b283cb0f97 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x7d971522f0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/74/744fc247b813c44f4cf02357706e88b283cb0f97'
+2025-11-16 14:02:13,459 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/ac/ac2a935c445b4a44ecb11e8b692d41661f9ecae1 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x7d971522f0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/ac/ac2a935c445b4a44ecb11e8b692d41661f9ecae1'
+2025-11-16 14:02:13,459 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/3d/3d7a7360fe4a73a90dd3b4ba554a9254ed61e864 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x7d971522f0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/3d/3d7a7360fe4a73a90dd3b4ba554a9254ed61e864'
+2025-11-16 14:02:13,459 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/b7/b73a9deb85def8a1a00e4d545c4f79747d78f487 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/cache.py", line 99, in lookup
+    r = d[key]
+  File "<decorator-gen-5>", line 2, in __getitem__
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/tools/lru.py", line 34, in __getitem__
+    a = self.d[obj]
+KeyError: ('ir.ui.menu', <function IrUiMenu.load_menus at 0x7d971522f0a0>, 2, '1', ('fr_FR',))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/b7/b73a9deb85def8a1a00e4d545c4f79747d78f487'
+2025-11-16 14:02:14,592 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:14] "GET /web?debug=1 HTTP/1.1" 200 - 91 0.061 1.595
+2025-11-16 14:02:15,009 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:15] "POST /mail/init_messaging HTTP/1.1" 200 - 57 0.072 0.054
+2025-11-16 14:02:15,031 1 ERROR odoo odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2396, in __call__
+    response = request._serve_db()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1971, in _serve_db
+    return service_model.retrying(self._serve_ir_http, self.env)
+  File "/usr/lib/python3/dist-packages/odoo/service/model.py", line 152, in retrying
+    result = func()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1999, in _serve_ir_http
+    response = self.dispatcher.dispatch(rule.endpoint, args)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2116, in dispatch
+    return self.request.registry['ir.http']._dispatch(endpoint)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_http.py", line 221, in _dispatch
+    result = endpoint(**request.params)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 786, in route_wrapper
+    result = endpoint(self, *args, **params_ok)
+  File "/usr/lib/python3/dist-packages/odoo/addons/bus/controllers/websocket.py", line 64, in get_websocket_worker_bundle
+    stream = request.env['ir.binary']._get_stream_from(bundle.js())
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 126, in _get_stream_from
+    stream = self._record_to_stream(record, field_name)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 73, in _record_to_stream
+    return Stream.from_attachment(record)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 525, in from_attachment
+    stat = os.stat(self.path)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/b3/b34bff8bf5a9c62a66e37eb6bb803ff91a2c20f5'
+2025-11-16 14:02:15,058 1 INFO odoo odoo.addons.base.models.ir_attachment: _read_file reading /var/lib/odoo/.local/share/Odoo/filestore/odoo/f6/f6ef5c3e4f6b0bb9264106dfa871c53b8ccbaf73 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_attachment.py", line 128, in _file_read
+    with open(full_path, 'rb') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/f6/f6ef5c3e4f6b0bb9264106dfa871c53b8ccbaf73'
+2025-11-16 14:02:15,063 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:15] "GET /bus/websocket_worker_bundle?v=17.0-3 HTTP/1.1" 500 - 4 0.016 0.085
+2025-11-16 14:02:15,069 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:15] "GET /web/image?model=res.users&field=avatar_128&id=2 HTTP/1.1" 304 - 16 0.039 0.076
+2025-11-16 14:02:15,071 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:15] "POST /mail/load_message_failures HTTP/1.1" 200 - 11 0.026 0.019
+2025-11-16 14:02:15,115 1 ERROR odoo odoo.http: Exception during request handling. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2396, in __call__
+    response = request._serve_db()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1971, in _serve_db
+    return service_model.retrying(self._serve_ir_http, self.env)
+  File "/usr/lib/python3/dist-packages/odoo/service/model.py", line 152, in retrying
+    result = func()
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 1999, in _serve_ir_http
+    response = self.dispatcher.dispatch(rule.endpoint, args)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 2116, in dispatch
+    return self.request.registry['ir.http']._dispatch(endpoint)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_http.py", line 221, in _dispatch
+    result = endpoint(**request.params)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 786, in route_wrapper
+    result = endpoint(self, *args, **params_ok)
+  File "/usr/lib/python3/dist-packages/odoo/addons/bus/controllers/websocket.py", line 64, in get_websocket_worker_bundle
+    stream = request.env['ir.binary']._get_stream_from(bundle.js())
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 126, in _get_stream_from
+    stream = self._record_to_stream(record, field_name)
+  File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_binary.py", line 73, in _record_to_stream
+    return Stream.from_attachment(record)
+  File "/usr/lib/python3/dist-packages/odoo/http.py", line 525, in from_attachment
+    stat = os.stat(self.path)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/odoo/.local/share/Odoo/filestore/odoo/b3/b34bff8bf5a9c62a66e37eb6bb803ff91a2c20f5'
+2025-11-16 14:02:15,119 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:15] "GET /bus/websocket_worker_bundle?v=17.0-3 HTTP/1.1" 500 - 3 0.002 0.012
+2025-11-16 14:02:15,549 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:15] "POST /web/action/load HTTP/1.1" 200 - 9 0.008 0.672
+2025-11-16 14:02:15,568 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:15] "POST /web/dataset/call_kw/res.users/systray_get_activities HTTP/1.1" 200 - 20 0.018 0.623
+2025-11-16 14:02:15,620 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:15] "GET /web/service-worker.js HTTP/1.1" 200 - 1 0.001 0.006
+2025-11-16 14:02:15,669 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:15] "POST /web/dataset/call_kw/ir.module.module/get_views HTTP/1.1" 200 - 48 0.030 0.064
+2025-11-16 14:02:15,696 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:15] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 1 0.001 0.004
+2025-11-16 14:02:15,740 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:15] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 41 0.027 0.020
+2025-11-16 14:02:15,758 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:15] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 4 0.007 0.051
+2025-11-16 14:02:17,346 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:17] "POST /web/action/load HTTP/1.1" 200 - 8 0.007 0.014
+2025-11-16 14:02:17,399 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:17] "POST /web/dataset/call_kw/base.module.update/get_views HTTP/1.1" 200 - 9 0.007 0.015
+2025-11-16 14:02:17,439 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:17] "POST /web/dataset/call_kw/base.module.update/onchange HTTP/1.1" 200 - 2 0.003 0.007
+2025-11-16 14:02:18,521 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:18] "POST /web/dataset/call_kw/base.module.update/web_save HTTP/1.1" 200 - 5 0.005 0.012
+2025-11-16 14:02:18,546 1 INFO odoo odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user odoo #2 via 172.18.0.1 
+2025-11-16 14:02:19,467 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:19] "POST /web/dataset/call_button HTTP/1.1" 200 - 1475 0.503 0.425
+2025-11-16 14:02:20,721 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:20] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 38 0.038 0.033
+2025-11-16 14:02:20,748 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:20] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 4 0.012 0.083
+2025-11-16 14:02:23,799 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:23] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 38 0.024 0.025
+2025-11-16 14:02:23,821 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:23] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 2 0.005 0.006
+2025-11-16 14:02:23,881 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:23] "GET /web/static/img/empty_folder.svg HTTP/1.1" 200 - 0 0.000 0.019
+2025-11-16 14:02:33,486 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:33] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 38 0.041 0.035
+2025-11-16 14:02:33,515 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:33] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 4 0.011 0.087
+2025-11-16 14:02:36,769 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:36] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 38 0.028 0.032
+2025-11-16 14:02:36,858 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:36] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 4 0.010 0.068
+2025-11-16 14:02:37,076 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:37] "GET /website_crm/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.003
+2025-11-16 14:02:37,080 1 INFO ? werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:37] "GET /web_unsplash/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.004
+2025-11-16 14:02:38,709 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:38] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 38 0.036 0.032
+2025-11-16 14:02:38,740 1 INFO odoo werkzeug: 172.18.0.1 - - [16/Nov/2025 14:02:38] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 4 0.012 0.086
+2025-11-16 14:02:44,775 1 INFO ? odoo.service.server: Initiating shutdown 
+2025-11-16 14:02:44,775 1 INFO ? odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2025-11-16 14:02:45,152 1 INFO ? odoo.sql_db: ConnectionPool(used=0/count=0/max=64): Closed 5 connections  
+2025-11-16 14:02:46,428 1 INFO ? odoo: Odoo version 17.0-20251106 
+2025-11-16 14:02:46,429 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2025-11-16 14:02:46,429 1 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/.local/share/Odoo/addons/17.0', '/mnt/extra-addons'] 
+2025-11-16 14:02:46,429 1 INFO ? odoo: database: odoo@db:5432 
+2025-11-16 14:02:46,517 1 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/local/bin/wkhtmltopdf 
+2025-11-16 14:02:46,830 1 INFO ? odoo.service.server: HTTP service (werkzeug) running on af5322706a97:8069 
+2025-11-16 14:03:26,299 1 INFO ? odoo.service.server: Initiating shutdown 
+2025-11-16 14:03:26,299 1 INFO ? odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2025-11-16 14:03:26,393 1 INFO ? odoo.sql_db: ConnectionPool(used=0/count=0/max=64): Closed 2 connections  
